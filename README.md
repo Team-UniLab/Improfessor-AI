@@ -4,11 +4,12 @@ This project builds a **question generation pipeline** that turns long PDF docum
 It uses **gemma-3-4b-it** for both **keyword/keyphrase extraction** and **question generation**, 
 producing various question types such as **multiple-choice**, **short-answer**, and **essay**.
 
+![Project framework](./app/framework.png)
+
 ---
 
 ## 🔧 Project Structure
 ```
-
 project_root/
 ├── app/
 │   ├── api/            # inference endpoints
@@ -32,9 +33,8 @@ project_root/
 │
 ├── README.md
 └── requirements.txt
-
 ```
 
 ---
 
-## 📘 Pipeline Overview
+## 🔍 Pipeline Overview
