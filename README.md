@@ -321,31 +321,29 @@ results_grpo/
 Despite promising results, the current system has several practical and methodological limitations:
 
 **1. Domain Constraint**<br />
-The dataset is limited to historical materials (Yale OYC lectures, open-source textbooks, Wikipedia).
-Generalization to other academic or technical domains has not yet been verified.
+- The dataset is limited to historical materials (Yale OYC lectures, open-source textbooks, Wikipedia).
+- Generalization to other academic or technical domains has not yet been verified.
 
 **2. Evaluation Gap**<br />
-Quantitative evaluation metrics (e.g., RQUGE, NACo, factuality/coverage tests) are not yet integrated.
-Generated exams are only validated qualitatively.
+- Quantitative evaluation metrics (e.g., RQUGE, NACo, factuality/coverage tests) are not yet integrated.
+- Generated exams are only validated qualitatively.
 
 **3. Prompt Dependency**<br />
-The model relies heavily on a single handcrafted XML prompt template.
-Even small deviations or missing tokens may lead to invalid XML outputs.
+- The model relies heavily on a single handcrafted XML prompt template.
+- Even small deviations or missing tokens may lead to invalid XML outputs.
 
 ## ✨ Future Work
 To address the above constraints and extend the project, the following directions are planned:
 
 **1. Automated Evaluation Pipeline**<br />
-Integrate RQUGE and NACo metrics for reference-free exam quality scoring,
-and develop an evaluation suite that scores factuality, coverage, and answer correctness.
+- Integrate RQUGE and NACo metrics for reference-free exam quality scoring,
+- and develop an evaluation suite that scores factuality, coverage, and answer correctness.
 
 **2. Domain Expansion**<br />
-Extend crawling and generation to other subjects (e.g., economics, biology, computer science)
-to test domain adaptability and dataset diversity.
+- Extend crawling and generation to other subjects (e.g., economics, biology, computer science) to test domain adaptability and dataset diversity.
 
 **3. Adaptive Prompting**<br />
-Explore dynamic prompt generation or retrieval-augmented prompts
-that automatically adapt to input topic and context length.
+Explore dynamic prompt generation or retrieval-augmented prompts that automatically adapt to input topic and context length.
 
 ## 🎫 License
 - **Model:**  
