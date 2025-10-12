@@ -249,6 +249,7 @@ Once the question–answer datasets are prepared, model alignment is performed t
 Each script below trains the model with progressively stronger alignment objectives.
 
 **1. Supervised Fine-Tuning**
+<br />
 Fine-tunes **gemma-3-4b-it** (or any compatible instruction model) on high-quality question–answer pairs.
 
 **Input:**  
@@ -271,6 +272,7 @@ results_sft/
 ```
 
 **2. Direct Preference Optimization**
+<br />
 Aligns the model’s preferences using **good vs. bad generations** from Wikipedia-derived data.
 
 **Input:**  
@@ -293,6 +295,7 @@ results_dpo/
 ```
 
 **3. Group Relative Policy Optimization**
+<br />
 Final alignment phase applying **custom reward functions** to refine format accuracy, language regulation, and content diversity.  
 
 **Input:**  
@@ -313,3 +316,41 @@ results_grpo/
     ├── checkpoints/
     └── grpo-final/
 ```
+
+## ⚠️ Limitations
+Despite promising results, the current system has several practical and methodological limitations:
+
+**1. Domain Constraint**<br />
+The dataset is limited to historical materials (Yale OYC lectures, open-source textbooks, Wikipedia).
+Generalization to other academic or technical domains has not yet been verified.
+
+**2. Evaluation Gap**<br />
+Quantitative evaluation metrics (e.g., RQUGE, NACo, factuality/coverage tests) are not yet integrated.
+Generated exams are only validated qualitatively.
+
+**3. Prompt Dependency**<br />
+The model relies heavily on a single handcrafted XML prompt template.
+Even small deviations or missing tokens may lead to invalid XML outputs.
+
+## ✨ Future Work
+To address the above constraints and extend the project, the following directions are planned:
+
+**1. Automated Evaluation Pipeline**<br />
+Integrate RQUGE and NACo metrics for reference-free exam quality scoring,
+and develop an evaluation suite that scores factuality, coverage, and answer correctness.
+
+**2. Domain Expansion**<br />
+Extend crawling and generation to other subjects (e.g., economics, biology, computer science)
+to test domain adaptability and dataset diversity.
+
+**3. Adaptive Prompting**<br />
+Explore dynamic prompt generation or retrieval-augmented prompts
+that automatically adapt to input topic and context length.
+
+## 🎫 License
+- **Model:**  
+  The fine-tuned model is based on **Google Gemma-3-4B-it**, <br />
+  and thus inherits the original [Gemma License](https://ai.google.dev/gemma/terms).  
+
+- **Code & Training Pipeline:**  
+  All scripts, prompts, and reward logic in this repository are released under the **Apache License 2.0**.
