@@ -343,7 +343,7 @@ To address the above constraints and extend the project, the following direction
 - Extend crawling and generation to other subjects (e.g., economics, biology, computer science) to test domain adaptability and dataset diversity.
 
 **3. Adaptive Prompting**<br />
-Explore dynamic prompt generation or retrieval-augmented prompts that automatically adapt to input topic and context length.
+- Explore dynamic prompt generation or retrieval-augmented prompts that automatically adapt to input topic and context length.
 
 ## 🎫 License
 - **Model:**  
