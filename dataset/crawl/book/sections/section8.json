@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Chapter1",
+    "start_page": 15,
+    "end_page": 70
+  },
+  {
+    "title": "Chapter2",
+    "start_page": 71,
+    "end_page": 89
+  },
+  {
+    "title": "Chapter3",
+    "start_page": 91,
+    "end_page": 126
+  },
+  {
+    "title": "Chapter4",
+    "start_page": 129,
+    "end_page": 255
+  }
+]

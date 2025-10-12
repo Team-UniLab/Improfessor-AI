@@ -1,0 +1,23 @@
+# Core FastAPI
+fastapi==0.118.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.20
+
+# vLLM and dependencies
+vllm==0.11.0
+torch==2.8.0
+transformers==4.56.2
+xformers==0.0.32.post1
+
+# PDF processing
+PyMuPDF==1.23.8
+
+# Text processing
+nltk==3.8.1
+scikit-learn==1.5.2
+stopwordsiso==0.6.1
+numpy==1.26.4
+
+# Compatible versions
+pydantic==2.12.0
+requests==2.31.0

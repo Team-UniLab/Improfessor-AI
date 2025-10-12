@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+*.log
+
+# Virtual environment
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Checkpoints & outputs
+*.ckpt
+*.pt
+*.pth
+*.zip
+
+# VSCode / IDE settings
+.vscode/
+.idea/
+
+# OS auto-generated files
+.DS_Store
+Thumbs.db
+
+# Crawled results
+dataset/courses/*
+
+# Llama's answers
+dataset/answers/*
+
+# Too large books
+dataset/crawl/book/books/book3.pdf
+dataset/crawl/book/books/book9.pdf
+dataset/crawl/book/books/book18.pdf
+dataset/crawl/book/books/book19.pdf
+dataset/crawl/book/books/book21.pdf
+dataset/crawl/book/books/book22.pdf
+dataset/crawl/book/sections/section3.pdf
+dataset/crawl/book/sections/section9.pdf
+dataset/crawl/book/sections/section18.pdf
+dataset/crawl/book/sections/section19.pdf
+dataset/crawl/book/sections/section21.pdf
+dataset/crawl/book/sections/section22.pdf
+
+# Too large data
+train/data/sft/*
+train/data/dpo/*
+train/data/grpo/*
+
+# Training results
+train/results_sft/*
+train/results_dpo/*
+train/results_grpo/*
+train/mlruns/*

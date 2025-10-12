@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Chapter1",
+    "start_page": 12,
+    "end_page": 23
+  },
+  {
+    "title": "Chapter2",
+    "start_page": 24,
+    "end_page": 55
+  },
+  {
+    "title": "Chapter3",
+    "start_page": 56,
+    "end_page": 83
+  },
+  {
+    "title": "Chapter4",
+    "start_page": 84,
+    "end_page": 111
+  },
+  {
+    "title": "Chapter5",
+    "start_page": 112,
+    "end_page": 138
+  },
+  {
+    "title": "Chapter6",
+    "start_page": 139,
+    "end_page": 161
+  },
+  {
+    "title": "Chapter7",
+    "start_page": 162,
+    "end_page": 189
+  },
+  {
+    "title": "Chapter8",
+    "start_page": 190,
+    "end_page": 214
+  }
+]
