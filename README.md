@@ -129,6 +129,7 @@ project_root/
 
 ## 💪 Training Overview
 The model training process consists of **three sequential stages**:
+<br />
 (1) **Supervised Fine-Tuning (SFT)**,  
 (2) **Direct Preference Optimization (DPO)**, and  
 (3) **Group Relative Policy Optimization (GRPO)**. 
