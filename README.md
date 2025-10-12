@@ -185,9 +185,131 @@ Three crawlers were implemented to collect historical text data for model traini
 
 Each script saves extracted texts under the `courses/` directory:
 
-**Usage examples:**
+**Run:**
 ```bash
 python crawl_wiki.py       # Wikipedia
 python crawl_book.py       # PDF textbooks
 python crawl_yale.py       # Yale lectures
+```
+
+**Output:**
+```
+courses/
+├── WIKI/
+├── Books/
+└── Yale/
+```
+
+### Data Generation
+After collecting and cleaning historical texts, the next step is to generate exam-style problems using **Llama-3.3-70B-Instruct**.  
+This script extracts key terms from each text file, builds prompts, and saves generated problems in JSONL format.
+
+**Run:**
+```bash
+python generate_questions.py \
+  --input_root ./courses/WIKI \
+  --prompt_file ./extract/prompt.txt \
+  --out ./answers/results.jsonl \
+  --temps 0.3,0.7,1.0
+```
+
+**Output:**
+```
+answers/
+├── results.T0.3.jsonl
+├── results.T0.7.jsonl
+└── results.T1.0.jsonl
+```
+
+### Data Preprocessing
+**Run:**
+```bash
+python pre_sup_sc.py
+python pre_grpo.py
+```
+
+**Output:**
+```
+data/
+├── sft/
+│   ├── sft_train.jsonl
+│   └── sft_eval.jsonl
+├── dpo/
+│   ├── dpo_train.jsonl
+│   └── dpo_eval.jsonl
+└── grpo
+    ├── grpo_train.jsonl
+    └── grpo_eval.jsonl
+```
+
+### Overall Training
+Once the question–answer datasets are prepared, model alignment is performed through three stages:  
+**Supervised Fine-Tuning (SFT)** → **Direct Preference Optimization (DPO)** → **Grouped Reward Policy Optimization (GRPO)**.
+
+Each script below trains the model with progressively stronger alignment objectives.
+
+**1. Supervised Fine-Tuning**
+Fine-tunes **gemma-3-4b-it** (or any compatible instruction model) on high-quality question–answer pairs.
+
+**Input:**  
+`data/sft_train.jsonl`, `data/sft_eval.jsonl`
+
+**Run:**
+```bash
+python train_sft.py \
+  --model google/gemma-3-4b-it \
+  --dataset_path ./data/sft \
+  --use_lora
+```
+
+**Output:**
+```
+results_sft/
+└── sft-4b-lora/
+    ├── checkpoints/
+    └── sft-final/
+```
+
+**2. Direct Preference Optimization**
+Aligns the model’s preferences using **good vs. bad generations** from Wikipedia-derived data.
+
+**Input:**  
+`data/dpo_train.jsonl`, `data/dpo_eval.jsonl`
+
+**Run:**
+```bash
+python train_dpo.py \
+  --model <sft_model> \
+  --dataset_path ./data/dpo \
+  --use_lora
+```
+
+**Output:**
+```
+results_dpo/
+└── dpo-4b-lora/
+    ├── checkpoints/
+    └── dpo-final/
+```
+
+**3. Group Relative Policy Optimization**
+Final alignment phase applying **custom reward functions** to refine format accuracy, language regulation, and content diversity.  
+
+**Input:**  
+`data/grpo_train.jsonl`, `data/grpo_eval.jsonl`
+
+**Run:**
+```bash
+python train_grpo.py \
+  --model <dpo_model> \
+  --dataset_path ./data/grpo \
+  --use_lora
+```
+
+**Output:**
+```
+results_grpo/
+└── grpo-4b-lora/
+    ├── checkpoints/
+    └── grpo-final/
 ```
