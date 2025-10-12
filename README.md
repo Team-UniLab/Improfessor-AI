@@ -18,6 +18,7 @@ The exam generation pipeline proceeds in four major stages:
 ### 2. Keyword and Keyphrase Extraction
 - Use **TextRank** to identify important concepts and representative phrases.
 - Default extraction limits: **15 keywords**, **30 keyphrases**.
+
 ![Extracting framework](./app/extract.png)
 
 ### 3. Prompt Construction
@@ -123,5 +124,49 @@ project_root/
 ├── README.md
 └── requirements.txt
 ```
+
+---
+
+## 💪 Training Overview
+The model training process consists of **three sequential stages**:
+(1) **Supervised Fine-Tuning (SFT)**,  
+(2) **Direct Preference Optimization (DPO)**, and  
+(3) **Group Relative Policy Optimization (GRPO)**. 
+
+All stages were trained on datasets derived from **historical text sources** such as Wikipedia, Yale open materials, and public textbooks.
+
+### **1. Data Collection**
+To construct high-quality training data, text materials were collected from three primary sources:
+- Open-access **Yale University course materials**,
+- Publicly available **PDF-format textbooks**, and
+- **Wikipedia** articles related to world history.
+
+Since general topics were too broad, the data collection was restricted to the **domain of history** for consistency and focus.
+
+### **2. Synthetic Data Generation**
+From the collected Wikipedia corpus, **keywords** and **keyphrases** were extracted using the TextRank algorithm.  
+These were inserted into a fixed **prompt template**, which was then passed to the **Llama-3.3-70B-Instruct** model to generate exam-style problems.
+
+Each generated response was manually reviewed:
+- **High-quality responses** were converted into **SFT (Supervised Fine-Tuning)** pairs.
+- **Incorrect or partially flawed responses** were used as **negative samples** to construct **DPO datasets**, enabling contrastive preference learning.
+
+### **3. Supervised Fine-Tuning (SFT)**
+The model was first fine-tuned on the high-quality, instruction-following question–answer pairs derived from Wikipedia data.  
+This step taught the model to follow the prompt format and generate well-structured, domain-relevant questions and answers.
+
+### **4. Direct Preference Optimization (DPO)**
+Next, the model underwent **DPO training** using pairs of “good” vs “bad” generations.  
+This alignment stage optimized the model to prefer answers that adhered more closely to factual correctness, formatting rules, and logical completeness.
+
+### **5. Grouped Reward Policy Optimization (GRPO)**
+Finally, GRPO training was applied to improve **format accuracy**, **language regulation**, and **content diversity**.  
+For this, a new dataset was built from Yale and open-source textbook materials, again following the same keyword/keyphrase → prompt → generation pipeline.  
+A custom **reward function** was implemented to measure:
+- XML format validity,
+- Language clarity and variety, and
+- Topical diversity across questions.
+
+The GRPO phase refined the model to produce more varied and precise exam questions, completing the overall training pipeline.
 
 ---
