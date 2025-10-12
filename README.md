@@ -171,3 +171,23 @@ A custom **reward function** was implemented to measure:
 The GRPO phase refined the model to produce more varied and precise exam questions, completing the overall training pipeline.
 
 ---
+
+## ✍️ Training Scripts
+
+### Data Crawling
+Three crawlers were implemented to collect historical text data for model training.
+
+| Script | Source | Description |
+|---------|---------|-------------|
+| `crawl_wiki.py` | Wikipedia | Fetches article sections by category (EN/KR) via MediaWiki API. |
+| `crawl_book.py` | PDF textbooks | Splits large PDF files into section-level documents using JSON-based page mapping. |
+| `crawl_yale.py` | Yale Open Courses | Scrapes full lecture transcripts using Selenium and BeautifulSoup. |
+
+Each script saves extracted texts under the `courses/` directory:
+
+**Usage examples:**
+```bash
+python crawl_wiki.py       # Wikipedia
+python crawl_book.py       # PDF textbooks
+python crawl_yale.py       # Yale lectures
+```
