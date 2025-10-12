@@ -4,7 +4,7 @@ This project builds a **exam generation pipeline** that turns long PDF documents
 It uses **gemma-3-4b-it** for both **keyword/keyphrase extraction** and **question generation**, 
 producing various question types such as **multiple-choice**, **short-answer**, and **essay**.
 
-![Project framework](./app/overview.png)
+![Project framework](./app/pipeline.png)
 
 ---
 
@@ -128,6 +128,7 @@ project_root/
 ---
 
 ## 💪 Training Overview
+![Training framework](./app/training.png)
 The model training process consists of **three sequential stages**:
 <br />
 (1) **Supervised Fine-Tuning (SFT)**,  
