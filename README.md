@@ -10,18 +10,31 @@ producing various question types such as **multiple-choice**, **short-answer**, 
 
 ## 🔍 Pipeline Overview
 The exam generation pipeline proceeds in four major stages:
+
 **1. Text Extraction**
+
     - Extract text from input `.pdf` or `.txt` files
+
     - The text is tokenized and segmented into manageable chunks for later processing.
+
 **2. Keyword and Keyphrase Extraction**
+
     - Use **TextRank** to identify important concepts and representative phrases.
+
     - Default extraction limits: **15 keywords**, **30 keyphrases**.
+
 ![Extracting framework](./app/extract.png)
+
 **3. Prompt Construction**
+
     - A predefined **XML-based prompt template** is used to instruct the language model.
+
     - Extracted keywords `{KEYS}` and keyphrases `{PHRS}` are injected into the prompt.
+
     - The prompt enforces strict output formatting and generation rules (5 exam problems: 2 multiple-choice, 2 short-answer, 1 essay).
+
     - Rules ensure XML-only responses, special character escaping, and non-repetitive concepts.
+
 ```Prompt Template
 다음의 규칙을 준수하여 대학교 시험 문제 5개를 XML 형식으로 생성하세요.
     
@@ -84,9 +97,13 @@ The exam generation pipeline proceeds in four major stages:
 **중요한 문장들:**
 {PHRS}
 ```
+
 **4. Exam Generation**
+
     - The prompt is passed to **gemma-3-4b-it**, which generates five exam questions following the given schema.
+
     - The output XML is parsed into structured JSON objects containing:
+
     > `{number, type, content, description (optional), answer}`
 
 ---
